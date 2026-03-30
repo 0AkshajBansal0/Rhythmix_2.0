@@ -1,0 +1,200 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  /* ── Colors: Dark Luxury Palette ── */
+  --color-bg-base: #0A0A0F;
+  --color-bg-surface: #111118;
+  --color-bg-elevated: #1A1A24;
+  --color-bg-overlay: #22222F;
+  --color-bg-card: #16161E;
+
+  --color-accent-primary: #9B5DE5;
+  --color-accent-primary-light: #B072FB;
+  --color-accent-primary-dim: #7B3BC3;
+  --color-accent-secondary: #00F5D4;
+  --color-accent-secondary-dim: #00DFC1;
+  --color-accent-gold: #FFB703;
+  --color-accent-gold-dim: #BD8700;
+
+  --color-text-primary: #F0EFF4;
+  --color-text-secondary: #A09DB8;
+  --color-text-muted: #5C5A72;
+  --color-text-inverse: #0A0A0F;
+
+  --color-border-subtle: rgba(206, 194, 213, 0.1);
+  --color-border-default: rgba(206, 194, 213, 0.15);
+  --color-border-strong: rgba(206, 194, 213, 0.25);
+
+  --color-surface-container: #1F1F25;
+  --color-surface-container-high: #2A292F;
+  --color-surface-container-highest: #35343A;
+  --color-surface-container-low: #1B1B20;
+  --color-surface-container-lowest: #0E0E13;
+
+  --color-error: #FF6B6B;
+  --color-success: #00F5D4;
+  --color-warning: #FFB703;
+
+  /* ── Typography ── */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Manrope', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* ── Animations ── */
+  --animate-spin-slow: spin 8s linear infinite;
+  --animate-shimmer: shimmer 1.5s infinite;
+  --animate-equalizer: equalizer 1s ease infinite alternate;
+  --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-slide-up: slide-up 0.3s ease-out;
+  --animate-fade-in: fade-in 0.3s ease-out;
+}
+
+/* ── Keyframes ── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes equalizer {
+  0% { transform: scaleY(0.3); }
+  100% { transform: scaleY(1); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(155, 93, 229, 0.2); }
+  50% { box-shadow: 0 0 40px rgba(155, 93, 229, 0.4); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes slide-up {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ── Base Styles ── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2A292F transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #2A292F;
+  border-radius: 3px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #35343A;
+}
+
+body {
+  background: #0A0A0F;
+  color: #F0EFF4;
+  font-family: 'Manrope', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Glass Effect Utility ── */
+.glass {
+  background: rgba(30, 30, 42, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glass-strong {
+  background: rgba(53, 52, 58, 0.8);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+}
+
+/* ── Gradient Utilities ── */
+.gradient-primary {
+  background: linear-gradient(135deg, #9B5DE5 0%, #B072FB 100%);
+}
+
+.gradient-secondary {
+  background: linear-gradient(135deg, #00F5D4 0%, #00DFC1 100%);
+}
+
+.gradient-gold {
+  background: linear-gradient(135deg, #FFB703 0%, #BD8700 100%);
+}
+
+.gradient-hero {
+  background: linear-gradient(180deg, rgba(155, 93, 229, 0.15) 0%, rgba(10, 10, 15, 0) 50%);
+}
+
+.gradient-radial-purple {
+  background: radial-gradient(ellipse at 50% 0%, rgba(155, 93, 229, 0.15) 0%, transparent 70%);
+}
+
+/* ── Text Gradient ── */
+.text-gradient-primary {
+  background: linear-gradient(135deg, #DAB9FF 0%, #B072FB 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #FFB703 0%, #FFDEA9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Neon Glow Effects ── */
+.glow-primary {
+  box-shadow: 0 0 32px rgba(155, 93, 229, 0.15);
+}
+
+.glow-secondary {
+  box-shadow: 0 0 32px rgba(0, 245, 212, 0.15);
+}
+
+.glow-gold {
+  box-shadow: 0 0 32px rgba(255, 183, 3, 0.15);
+}
+
+/* ── Hover Card Glow ── */
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(155, 93, 229, 0.12);
+}
+
+/* ── Selection ── */
+::selection {
+  background: rgba(155, 93, 229, 0.3);
+  color: #F0EFF4;
+}
+
+/* ── Focus ring ── */
+.focus-ring:focus-visible {
+  outline: 2px solid #9B5DE5;
+  outline-offset: 2px;
+}
