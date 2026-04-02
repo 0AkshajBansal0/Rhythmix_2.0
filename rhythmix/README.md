@@ -1,36 +1,112 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Rhythmix
 
-## Getting Started
+Rhythmix is a music platform built with Next.js App Router where listeners discover and stream tracks, and artists upload music with optional fractional NFT ownership.
 
-First, run the development server:
+## What is implemented
+
+- **Role-based auth** with JWT cookie sessions (`user`, `artist`, `admin`)
+- **User experience**: dashboard, search, library, playlists, likes, settings, NFT marketplace, recommendations
+- **Artist experience**: dashboard, analytics, song management, upload flow, earnings page
+- **Music playback**: shared player state via `PlayerContext` + mini player UI
+- **NFT flow**: list NFT-enabled songs and buy shares with transaction records
+- **MongoDB models** for users, songs, playlists, and transactions
+
+## Tech stack
+
+- Next.js `16.2.1` (App Router)
+- React `19.2.4`
+- MongoDB + Mongoose
+- Tailwind CSS v4
+- JWT + bcryptjs auth
+
+## Getting started
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Create `.env.local`:
+
+```env
+MONGODB_URI=mongodb://127.0.0.1:27017/rhythmix
+JWT_SECRET=your-strong-secret
+JWT_EXPIRES_IN=7d
+```
+
+3. Run the app:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Available scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` - start local dev server
+- `npm run build` - production build
+- `npm run start` - run production server
+- `npm run lint` - run ESLint
 
-## Learn More
+## App route map
 
-To learn more about Next.js, take a look at the following resources:
+- `/` landing page
+- `/login`, `/signup` auth pages
+- User area (`app/(user)`): `/dashboard`, `/search`, `/marketplace`, `/library`, `/settings`, `/playlist/[id]`, `/song/[id]`
+- Artist area (`app/artist`): `/artist/dashboard`, `/artist/analytics`, `/artist/songs`, `/artist/upload`, `/artist/earnings`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## API routes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Auth
 
-## Deploy on Vercel
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `POST /api/auth/logout`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Users
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `GET/PUT /api/user/profile`
+- `GET/POST /api/user/liked`
+- `GET /api/user/holdings`
+
+### Songs
+
+- `GET/POST /api/songs`
+- `GET/PUT/DELETE /api/songs/[id]`
+
+### Playlists
+
+- `GET/POST /api/playlists`
+- `GET/PUT/DELETE /api/playlists/[id]`
+
+### Discovery
+
+- `GET /api/search`
+- `GET /api/recommendations`
+- `GET /api/artists`
+- `GET /api/artists/[id]`
+
+### NFTs
+
+- `GET /api/nft`
+- `GET/POST /api/nft/[id]` (`POST` buys shares for authenticated users)
+
+## Auth and access control
+
+- `middleware.js` protects app routes using `rhythmix_token` and role checks for `/artist/*`
+- API routes that require auth use `withAuth` (`lib/middleware.js`)
+- Auth cookie is HTTP-only and set for 7 days by default
+
+## Data models
+
+- `User`: profile, role, social graph, liked songs, playlists, wallet
+- `Song`: metadata, stream count, NFT share metadata, ownership records
+- `Playlist`: owner + songs collection
+- `Transaction`: NFT buy/sell records
+
+## Notes
+
+- Uploaded track media currently expects hosted URLs (examples in UI use Cloudinary-style URLs).
+- Next image remote hosts are configured for Cloudinary, Google user content, and Unsplash.
